@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eng Amer Karim — UnitLab | محلل الوحدات وحل قوانين الفيزياء</title>
+<meta name="description" content="UnitLab من Eng Amer Karim: تحويل وحدات، تحليل أبعاد، وحل قوانين الفيزياء بالتعويض والوحدات خطوة بخطوة.">
+<style>
+:root{--bg:#080e18;--panel:#101a2b;--panel2:#152238;--line:#22304a;--txt:#e8eef8;--dim:#93a4bf;--cyan:#3fd0d8;--amber:#ffb347;--red:#ff6b6b;--green:#5ce1a0}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#12233a 0%,var(--bg) 55%);color:var(--txt);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.6}
+header{border-bottom:1px solid var(--line);padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:rgba(8,14,24,.85);position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),#2a7bd8);display:grid;place-items:center;font-weight:800;color:#04121c}
+h1{font-size:17px;margin:0}
+.sub{font-size:12px;color:var(--dim)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--cyan);letter-spacing:.3px}
+.flist{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto}
+.fbtn{text-align:right;background:var(--panel2);border:1px solid var(--line);color:var(--txt);padding:9px 11px;border-radius:9px;cursor:pointer;font-size:13px;transition:.15s}
+.fbtn:hover{border-color:var(--cyan)}
+.fbtn.on{border-color:var(--cyan);background:#12303a}
+.fbtn small{display:block;color:var(--dim);font-size:11px}
+label{display:block;font-size:12px;color:var(--dim);margin:10px 0 4px}
+.row{display:flex;gap:8px}
+input,select{background:#0b1524;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:9px 10px;font-size:14px;width:100%;font-family:inherit}
+input:focus,select:focus{outline:none;border-color:var(--cyan)}
+button.go{width:100%;margin-top:14px;padding:11px;border-radius:10px;border:0;background:linear-gradient(135deg,var(--cyan),#2a7bd8);color:#04121c;font-weight:800;font-size:15px;cursor:pointer}
+button.go:hover{filter:brightness(1.08)}
+.out{margin-top:14px;border:1px dashed var(--line);border-radius:12px;padding:12px;background:#0b1524;min-height:60px;font-size:14px}
+.k{color:var(--amber);font-weight:700}
+.res{font-size:22px;color:var(--green);font-weight:800;margin-top:6px}
+.warn{color:var(--red);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--dim);font-weight:600;font-size:12px}
+.tabs{display:flex;gap:8px;margin:18px 0 10px;flex-wrap:wrap}
+.tab{background:var(--panel2);border:1px solid var(--line);color:var(--dim);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:13px}
+.tab.on{color:var(--txt);border-color:var(--cyan)}
+.mini{font-size:12px;color:var(--dim)}
+.btn-s{background:var(--panel2);border:1px solid var(--line);color:var(--txt);padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px}
+.btn-s:hover{border-color:var(--cyan)}
+footer{border-top:1px solid var(--line);margin-top:28px;padding:16px 20px;color:var(--dim);font-size:12px;text-align:center}
+code{background:#0b1524;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12px;color:var(--amber)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">AK</div><div><h1>Eng Amer Karim — UnitLab</h1><div class="sub">محلل الوحدات والأبعاد وحل قوانين الفيزياء بالتعويض</div></div></div>
+  <div class="sub">كل الحسابات تُحوَّل أولاً إلى الوحدات الأساسية SI</div>
+</header>
+<div class="wrap">
+  <div class="grid">
+    <div class="card">
+      <h2>اختر القانون</h2>
+      <div class="flist" id="flist"></div>
+    </div>
+    <div>
+      <div class="card">
+        <h2 id="fname">—</h2>
+        <div class="mini" id="fexpr" style="direction:ltr;text-align:right"></div>
+        <div id="fields"></div>
+        <button class="go" id="calc">احسب واعرض الخطوات</button>
+        <div class="out" id="out">اختر قانوناً من القائمة واكتب المعطيات بالوحدات.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab on" data-t="conv">تحويل وحدات</div>
+    <div class="tab" data-t="dim">جدول الأبعاد</div>
+    <div class="tab" data-t="book">دفتر الحسابات</div>
+  </div>
+
+  <div class="card" id="p-conv">
+    <h2>محوّل الوحدات مع فحص البُعد</h2>
+    <div class="row" style="align-items:flex-end">
+      <div style="flex:1"><label>القيمة</label><input id="cv" type="number" value="1" step="any"></div>
+      <div style="flex:1"><label>من وحدة</label><select id="cu"></select></div>
+      <div style="flex:1"><label>إلى وحدة</label><select id="ct"></select></div>
+    </div>
+    <div class="out" id="cout">اختر وحدتين من نفس النوع.</div>
+  </div>
+
+  <div class="card" id="p-dim" style="display:none">
+    <h2>جدول الكميات وأبعادها في SI</h2>
+    <table><thead><tr><th>الكمية</th><th>الوحدة</th><th>البُعد</th><th>القانون</th></tr></thead><tbody id="dimbody"></tbody></table>
+  </div>
+
+  <div class="card" id="p-book" style="display:none">
+    <h2>دفتر الحسابات المحفوظة</h2>
+    <div class="row" style="margin-bottom:10px">
+      <button class="btn-s" id="exp">تصدير JSON</button>
+      <button class="btn-s" id="clr">حذف الكل</button>
+      <span class="mini" id="bcount"></span>
+    </div>
+    <table><thead><tr><th>الوقت</th><th>القانون</th><th>المعطيات</th><th>النتيجة</th><th></th></tr></thead><tbody id="bookbody"></tbody></table>
+  </div>
+</div>
+<footer>Eng Amer Karim — UnitLab · كل الحسابات تعمل داخل متصفحك وتُحفظ محلياً على جهازك.</footer>
+<script>
+"use strict";
+/* ---------- unit table: symbol -> {dim, factor to SI base, family} ---------- */
+var U = {
+ m:{d:"L",f:1,fam:"length"}, km:{d:"L",f:1000,fam:"length"}, cm:{d:"L",f:0.01,fam:"length"},
+ mm:{d:"L",f:0.001,fam:"length"}, ft:{d:"L",f:0.3048,fam:"length"}, mi:{d:"L",f:1609.344,fam:"length"},
+ kg:{d:"M",f:1,fam:"mass"}, g:{d:"M",f:0.001,fam:"mass"}, mg:{d:"M",f:1e-6,fam:"mass"}, t:{d:"M",f:1000,fam:"mass"},
+ s:{d:"T",f:1,fam:"time"}, min:{d:"T",f:60,fam:"time"}, h:{d:"T",f:3600,fam:"time"}, ms:{d:"T",f:0.001,fam:"time"},
+ A:{d:"I",f:1,fam:"current"}, mA:{d:"I",f:0.001,fam:"current"},
+ K:{d:"K",f:1,fam:"temp"}, "°C":{d:"K",f:1,fam:"temp",off:273.15},
+ mol:{d:"N",f:1,fam:"amount"},
+ N:{d:"M L T-2",f:1,fam:"force"}, kN:{d:"M L T-2",f:1000,fam:"force"},
+ J:{d:"M L2 T-2",f:1,fam:"energy"}, kJ:{d:"M L2 T-2",f:1000,fam:"energy"}, cal:{d:"M L2 T-2",f:4.184,fam:"energy"},
+ W:{d:"M L2 T-3",f:1,fam:"power"}, kW:{d:"M L2 T-3",f:1000,fam:"power"},
+ Pa:{d:"M L-1 T-2",f:1,fam:"pressure"}, kPa:{d:"M L-1 T-2",f:1000,fam:"pressure"}, atm:{d:"M L-1 T-2",f:101325,fam:"pressure"},
+ "m/s":{d:"L T-1",f:1,fam:"speed"}, "km/h":{d:"L T-1",f:1/3.6,fam:"speed"},
+ "m/s2":{d:"L T-2",f:1,fam:"accel"},
+ V:{d:"M L2 T-3 I-1",f:1,fam:"voltage"}, mV:{d:"M L2 T-3 I-1",f:0.001,fam:"voltage"},
+ ohm:{d:"M L2 T-3 I-2",f:1,fam:"resistance"},
+ C:{d:"I T",f:1,fam:"charge"},
+ Hz:{d:"T-1",f:1,fam:"freq"},
+ "kg/m3":{d:"M L-3",f:1,fam:"density"}, "g/cm3":{d:"M L-3",f:1000,fam:"density"},
+ m2:{d:"L2",f:1,fam:"area"}, cm2:{d:"L2",f:0.0001,fam:"area"},
+ m3:{d:"L3",f:1,fam:"volume"}, L:{d:"L3",f:0.001,fam:"volume"}, cm3:{d:"L3",f:1e-6,fam:"volume"},
+ "N/m2":{d:"M L-1 T-2",f:1,fam:"pressure"}
+};
+function toSI(v,unit){ var u=U[unit]; if(!u) return NaN; if(u.off!==undefined) return v+u.off; return v*u.f; }
+function fromSI(v,unit){ var u=U[unit]; if(!u) return NaN; if(u.off!==undefined) return v-u.off; return v/u.f; }
+
+/* ---------- formulas ---------- */
+var G=9.8;
+var F=[
+ {id:"v1",n:"السرعة النهائية",e:"v = u + a·t",out:["v","m/s"],
+  vars:[["u","السرعة الابتدائية u","m/s"],["a","العجلة a","m/s2"],["t","الزمن t","s"]],
+  fn:function(x){return x.u+x.a*x.t;}},
+ {id:"s1",n:"الإزاحة (بدون السرعة النهائية)",e:"s = u·t + ½·a·t²",out:["s","m"],
+  vars:[["u","السرعة الابتدائية u","m/s"],["t","الزمن t","s"],["a","العجلة a","m/s2"]],
+  fn:function(x){return x.u*x.t+0.5*x.a*x.t*x.t;}},
+ {id:"v2",n:"السرعة من الإزاحة",e:"v² = u² + 2·a·s",out:["v","m/s"],
+  vars:[["u","السرعة الابتدائية u","m/s"],["a","العجلة a","m/s2"],["s","الإزاحة s","m"]],
+  fn:function(x){var q=x.u*x.u+2*x.a*x.s; return q<0?NaN:Math.sqrt(q);}},
+ {id:"f1",n:"قانون نيوتن الثاني",e:"F = m·a",out:["F","N"],
+  vars:[["m","الكتلة m","kg"],["a","العجلة a","m/s2"]],
+  fn:function(x){return x.m*x.a;}},
+ {id:"w1",n:"الوزن",e:"W = m·g   (g = 9.8 m/s²)",out:["W","N"],
+  vars:[["m","الكتلة m","kg"]],
+  fn:function(x){return x.m*G;}},
+ {id:"ke",n:"طاقة الحركة",e:"KE = ½·m·v²",out:["KE","J"],
+  vars:[["m","الكتلة m","kg"],["v","السرعة v","m/s"]],
+  fn:function(x){return 0.5*x.m*x.v*x.v;}},
+ {id:"pe",n:"طاقة الوضع",e:"PE = m·g·h",out:["PE","J"],
+  vars:[["m","الكتلة m","kg"],["h","الارتفاع h","m"]],
+  fn:function(x){return x.m*G*x.h;}},
+ {id:"p1",n:"الضغط",e:"p = F / A",out:["p","Pa"],
+  vars:[["F","القوة F","N"],["A","المساحة A","m2"]],
+  fn:function(x){return x.F/x.A;}},
+ {id:"rho",n:"الكثافة",e:"ρ = m / V",out:["ρ","kg/m3"],
+  vars:[["m","الكتلة m","kg"],["V","الحجم V","m3"]],
+  fn:function(x){return x.m/x.V;}},
+ {id:"w2",n:"الشغل",e:"W = F·d",out:["W","J"],
+  vars:[["F","القوة F","N"],["d","المسافة d","m"]],
+  fn:function(x){return x.F*x.d;}},
+ {id:"pw",n:"القدرة",e:"P = W / t",out:["P","W"],
+  vars:[["W","الشغل W","J"],["t","الزمن t","s"]],
+  fn:function(x){return x.W/x.t;}},
+ {id:"ohm",n:"قانون أوم",e:"V = I·R",out:["V","V"],
+  vars:[["I","شدة التيار I","A"],["R","المقاومة R","ohm"]],
+  fn:function(x){return x.I*x.R;}},
+ {id:"q1",n:"الشحنة الكهربية",e:"Q = I·t",out:["Q","C"],
+  vars:[["I","شدة التيار I","A"],["t","الزمن t","s"]],
+  fn:function(x){return x.I*x.t;}},
+ {id:"ee",n:"الطاقة الكهربية",e:"E = V·I·t",out:["E","J"],
+  vars:[["V","فرق الجهد V","V"],["I","شدة التيار I","A"],["t","الزمن t","s"]],
+  fn:function(x){return x.V*x.I*x.t;}},
+ {id:"wv",n:"الموجة",e:"v = λ·f",out:["v","m/s"],
+  vars:[["λ","الطول الموجي λ","m"],["f","التردد f","Hz"]],
+  fn:function(x){return x["λ"]*x.f;}},
+ {id:"per",n:"الزمن الدوري",e:"T = 1 / f",out:["T","s"],
+  vars:[["f","التردد f","Hz"]],
+  fn:function(x){return 1/x.f;}}
+];
+
+/* ---------- UI ---------- */
+var cur=F[0], store=[];
+function el(id){return document.getElementById(id);}
+function fmt(n){ if(!isFinite(n)) return "—"; var a=Math.abs(n);
+  if(a!==0&&(a<0.001||a>=100000)) return n.toExponential(4);
+  return parseFloat(n.toFixed(6)).toString(); }
+
+function renderList(){
+  el("flist").innerHTML="";
+  F.forEach(function(f){
+    var b=document.createElement("button");
+    b.className="fbtn"+(f.id===cur.id?" on":"");
+    b.innerHTML=f.n+"<small style='direction:ltr'>"+f.e+"</small>";
+    b.onclick=function(){cur=f;renderList();renderForm();};
+    el("flist").appendChild(b);
+  });
+}
+function renderForm(){
+  el("fname").textContent=cur.n;
+  el("fexpr").textContent=cur.e;
+  var h="";
+  cur.vars.forEach(function(v){
+    h+='<label>'+v[1]+' — الوحدة المطلوبة: <code>'+v[2]+'</code></label>'+
+       '<div class="row"><input id="in_'+v[0]+'" type="number" step="any" placeholder="0">'+
+       '<select id="un_'+v[0]+'" style="max-width:150px"></select></div>';
+  });
+  el("fields").innerHTML=h;
+  cur.vars.forEach(function(v){
+    var s=el("un_"+v[0]);
+    var fam=U[v[2]].fam;
+    Object.keys(U).forEach(function(k){ if(U[k].fam===fam){ var o=document.createElement("option"); o.value=k; o.textContent=k; if(k===v[2])o.selected=true; s.appendChild(o);} });
+  });
+  el("out").innerHTML="اكتب المعطيات ثم اضغط احسب.";
+}
+function calc(){
+  var x={}, lines=[], bad=null;
+  cur.vars.forEach(function(v){
+    var raw=el("in_"+v[0]).value, un=el("un_"+v[0]).value;
+    if(raw===""){ bad="اكتب قيمة "+v[1]; return; }
+    var val=parseFloat(raw);
+    var si=toSI(val,un);
+    x[v[0]]=si;
+    lines.push(v[0]+" = "+val+" "+un+" = "+fmt(si)+" "+v[2]+" (SI)");
+  });
+  if(bad){ el("out").innerHTML='<span class="warn">'+bad+'</span>'; return; }
+  var r=cur.fn(x);
+  if(!isFinite(r)){ el("out").innerHTML='<span class="warn">النتيجة غير ممكنة رياضياً (جذر سالب أو قسمة على صفر) — راجع المعطيات.</span>'; return; }
+  var html='<div class="k">الخطوات:</div>';
+  lines.forEach(function(l){ html+='<div style="direction:ltr;text-align:right">'+l+'</div>'; });
+  html+='<div class="k" style="margin-top:8px">التعويض:</div><div style="direction:ltr;text-align:right">'+cur.e.replace(/·/g,"×")+'</div>';
+  html+='<div class="res">'+cur.out[0]+' = '+fmt(r)+' '+cur.out[1]+'</div>';
+  el("out").innerHTML=html;
+  store.unshift({t:Date.now(),n:cur.n,e:cur.e,inp:lines.join(" | "),res:cur.out[0]+" = "+fmt(r)+" "+cur.out[1]});
+  if(store.length>200) store.pop();
+  save(); renderBook();
+}
+
+/* ---------- converter ---------- */
+function fillConv(){
+  var su=el("cu"), st=el("ct");
+  Object.keys(U).forEach(function(k){
+    var o1=document.createElement("option"); o1.value=k; o1.textContent=k+" ("+U[k].fam+")"; su.appendChild(o1);
+    var o2=document.createElement("option"); o2.value=k; o2.textContent=k+" ("+U[k].fam+")"; st.appendChild(o2);
+  });
+  su.value="km"; st.value="m";
+  su.onchange=conv; st.onchange=conv; el("cv").oninput=conv;
+  conv();
+}
+function conv(){
+  var v=parseFloat(el("cv").value||"0"), a=el("cu").value, b=el("ct").value;
+  if(U[a].fam!==U[b].fam){
+    el("cout").innerHTML='<span class="warn">لا يمكن التحويل: '+a+' ('+U[a].d+') و '+b+' ('+U[b].d+') كميتان مختلفتان. فحص البُعد رفض التحويل.</span>';
+    return;
+  }
+  var si=toSI(v,a), out=fromSI(si,b);
+  el("cout").innerHTML='<div style="direction:ltr;text-align:right">'+fmt(v)+' '+a+' = '+fmt(out)+' '+b+'</div>'+
+    '<div class="mini">بالوحدات الأساسية: '+fmt(si)+' — البُعد: '+U[a].d+'</div>';
+}
+
+/* ---------- dimension table ---------- */
+var DIMS=[
+ ["الطول","m","L"],["الكتلة","kg","M"],["الزمن","s","T"],["شدة التيار","A","I"],["درجة الحرارة","K","K"],
+ ["القوة","N","M L T⁻²","F = m·a"],["الشغل والطاقة","J","M L² T⁻²","W = F·d"],
+ ["القدرة","W","M L² T⁻³","P = W/t"],["الضغط","Pa","M L⁻¹ T⁻²","p = F/A"],
+ ["الكثافة","kg/m³","M L⁻³","ρ = m/V"],["السرعة","m/s","L T⁻¹","v = d/t"],
+ ["العجلة","m/s²","L T⁻²","a = Δv/t"],["فرق الجهد","V","M L² T⁻³ I⁻¹","V = I·R"],
+ ["المقاومة","Ω","M L² T⁻³ I⁻²","R = V/I"],["الشحنة","C","I T","Q = I·t"],
+ ["التردد","Hz","T⁻¹","f = 1/T"]
+];
+function renderDim(){
+  var b=el("dimbody"); b.innerHTML="";
+  DIMS.forEach(function(d){
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+d[0]+"</td><td><code>"+d[1]+"</code></td><td style='direction:ltr'>"+d[2]+"</td><td class='mini' style='direction:ltr'>"+(d[3]||"")+"</td>";
+    b.appendChild(tr);
+  });
+}
+
+/* ---------- notebook ---------- */
+function save(){ try{ localStorage.setItem("unitlab_v1",JSON.stringify(store)); }catch(e){} }
+function load(){ try{ store=JSON.parse(localStorage.getItem("unitlab_v1")||"[]"); }catch(e){ store=[]; } }
+function renderBook(){
+  var b=el("bookbody"); b.innerHTML="";
+  el("bcount").textContent=store.length+" عملية محفوظة";
+  if(!store.length){ b.innerHTML="<tr><td colspan='5' class='mini'>لا يوجد حسابات بعد — احسب قانوناً وسيظهر هنا تلقائياً.</td></tr>"; return; }
+  store.forEach(function(r,i){
+    var tr=document.createElement("tr");
+    var d=new Date(r.t);
+    tr.innerHTML="<td class='mini'>"+d.toLocaleString("ar-EG")+"</td><td>"+r.n+"<br><span class='mini' style='direction:ltr'>"+r.e+"</span></td>"+
+      "<td class='mini' style='direction:ltr'>"+r.inp+"</td><td style='color:var(--green)'>"+r.res+"</td>"+
+      "<td><button class='btn-s' data-i='"+i+"'>حذف</button></td>";
+    b.appendChild(tr);
+  });
+  Array.prototype.forEach.call(b.querySelectorAll("button"),function(btn){
+    btn.onclick=function(){ store.splice(parseInt(btn.dataset.i,10),1); save(); renderBook(); };
+  });
+}
+el("calc").onclick=calc;
+el("exp").onclick=function(){
+  var blob=new Blob([JSON.stringify(store,null,2)],{type:"application/json"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="unitlab-notebook.json"; a.click(); URL.revokeObjectURL(a.href);
+};
+el("clr").onclick=function(){ if(confirm("حذف كل الحسابات المحفوظة على هذا الجهاز؟")){ store=[]; save(); renderBook(); } };
+Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(t){
+  t.onclick=function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(x){x.classList.remove("on");});
+    t.classList.add("on");
+    el("p-conv").style.display=t.dataset.t==="conv"?"block":"none";
+    el("p-dim").style.display=t.dataset.t==="dim"?"block":"none";
+    el("p-book").style.display=t.dataset.t==="book"?"block":"none";
+  };
+});
+load(); renderList(); renderForm(); fillConv(); renderDim(); renderBook();
+</script>
+</body>
+</html>
